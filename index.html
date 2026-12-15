@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meyoumadesighn | استوديو التصميم الإبداعي</title>
+    
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- تحميل خطوط عربية وإنجليزية مميزة (Tajawal للعربية + Playfair Display & Great Vibes لاسم العلامة) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        brand: ['"Playfair Display"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                    },
+                    colors: {
+                        blush: {
+                            50: '#FFF8FA',
+                            100: '#FFF0F5',
+                            200: '#FFE0EB',
+                            300: '#FFC2D6',
+                            400: '#FF94B8',
+                            500: '#F45D91',
+                            600: '#DF3B75',
+                            700: '#B82559',
+                        },
+                        plum: {
+                            800: '#4A2535',
+                            900: '#2E1420',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنسيقات جمالية ناعمة وألوان وردية لطيفة */
+        body {
+            background-color: #FFF8FA;
+            color: #4A2535;
+        }
+        .soft-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #FFE0EB;
+            box-shadow: 0 10px 30px -10px rgba(244, 93, 145, 0.12);
+        }
+        .pink-gradient {
+            background: linear-gradient(135deg, #F45D91 0%, #FF85B3 100%);
+        }
+        .pink-text-gradient {
+            background: linear-gradient(135deg, #DF3B75 0%, #F45D91 60%, #FF85B3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* تأثير نبض لطيف لزر الواتساب */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+        .animate-soft-pulse {
+            animation: softPulse 2.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blush-200 selection:text-plum-900">
+
+    <!-- ==================== الشريط العلوي البسيط (Navbar) ==================== -->
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-blush-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            
+            <!-- اسم الموقع بطريقة مميزة -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-2xl pink-gradient flex items-center justify-center text-white shadow-md shadow-blush-300/50 group-hover:rotate-6 transition-transform">
+                    <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                </div>
+                <div dir="ltr" class="flex flex-col leading-none">
+                    <span class="font-brand text-2xl sm:text-3xl font-bold tracking-wide pink-text-gradient">
+                        Meyouma<span class="font-script text-3xl sm:text-4xl font-normal text-blush-500 ml-0.5">desighn</span>
+                    </span>
+                    <span class="text-[10px] tracking-[0.2em] uppercase text-blush-400 font-sans font-bold mt-0.5">Creative Studio</span>
+                </div>
+            </a>
+
+            <!-- روابط التنقل -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-plum-800/80">
+                <a href="#services" class="hover:text-blush-500 transition-colors">خدماتنا</a>
+                <a href="#portfolio" class="hover:text-blush-500 transition-colors">معرض التصاميم</a>
+                <button onclick="openAddModal()" class="text-blush-600 hover:text-blush-700 flex items-center gap-1.5 bg-blush-100 px-3.5 py-2 rounded-xl transition-colors">
+                    <i class="fa-solid fa-plus text-xs"></i>
+                    <span>إضافة عينة</span>
+                </button>
+            </nav>
+
+            <!-- زر واتساب سريع في الهيدر -->
+            <button onclick="orderWhatsApp('مرحباً Meyoumadesighn، أرغب في الاستفسار عن خدمات التصميم لديكم 🌸')" 
+                    class="px-4 sm:px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs sm:text-sm shadow-md shadow-green-500/20 flex items-center gap-2 transition-transform hover:scale-105">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span class="hidden sm:inline">تواصل واتساب</span>
+                <span class="sm:hidden">واتساب</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== القسم الترحيبي (Hero Section) ==================== -->
+    <section class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
+        <!-- دوائر وردية ناعمة في الخلفية -->
+        <div class="absolute -top-24 -right-24 w-80 h-80 bg-blush-200/50 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-32 -left-24 w-72 h-72 bg-pink-200/40 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
+            <!-- شارة ترحيبية -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-blush-200 text-blush-600 text-xs sm:text-sm font-bold shadow-sm mb-6">
+                <i class="fa-solid fa-sparkles text-blush-400"></i>
+                <span>لمسة إبداعية تليق بمناسباتك السعيدة وهويتك</span>
+            </div>
+
+            <!-- عنوان مميز باسم البراند -->
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-plum-900 leading-tight mb-4">
+                أهلاً بك في عالم 
+                <span dir="ltr" class="inline-block font-brand italic pink-text-gradient text-4xl sm:text-6xl px-2">
+                    Meyoumadesighn
+                </span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-plum-800/75 max-w-2xl mx-auto leading-relaxed mb-8">
+                نصمم لكِ بكل حب وإتقان أرقى <strong>فلاتر المناسبات</strong>، أجمل <strong>فيديوهات دعوات الزواج وبشارات المواليد</strong>، بالإضافة إلى <strong>تصميم الشعارات</strong> العصرية التي تعكس ذوقك الرفيع.
+            </p>
+
+            <!-- أزرار الإجراءات -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <button onclick="orderWhatsApp('مرحباً Meyoumadesighn، أود طلب تصميم جديد 💖')" 
+                        class="w-full sm:w-auto px-8 py-4 rounded-2xl pink-gradient text-white font-bold text-base shadow-lg shadow-blush-400/30 hover:opacity-95 transition-all flex items-center justify-center gap-2.5 animate-soft-pulse">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>اطلب تصميمك الآن عبر واتساب</span>
+                </button>
+                <a href="#portfolio" 
+                   class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-blush-100 text-plum-900 border border-blush-200 font-bold text-base transition-colors flex items-center justify-center gap-2">
+                    <span>شاهدي عينات أعمالنا</span>
+                    <i class="fa-solid fa-arrow-down text-blush-500 text-sm"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم الخدمات (Services) ==================== -->
+    <section id="services" class="py-14 bg-white/60 border-y border-blush-200/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+                <span class="text-blush-500 font-bold text-xs tracking-wider uppercase">ماذا نقدم لكِ؟</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-plum-900 mt-1">خدمات التصميم الإبداعية</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- الخدمة 1: تصميم فلاتر -->
+                <div class="soft-card rounded-3xl p-7 text-center hover:-translate-y-1.5 transition-transform duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-blush-100 text-blush-500 flex items-center justify-center text-2xl mb-5 shadow-inner">
+                            <i class="fa-solid fa-camera-retro"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-plum-900 mb-2.5">تصميم فلاتر المناسبات</h3>
+                        <p class="text-sm text-plum-800/75 leading-relaxed mb-6">
+                            فلاتر سناب شات وانستغرام بتصاميم ناعمة ومخصصة لحفلات الزفاف، الخطوبة، التخرج، واستقبال المواليد.
+                        </p>
+                    </div>
+                    <button onclick="orderWhatsApp('مرحباً Meyoumadesighn، أرغب في طلب تصميم فلتر مناسبة ✨')" 
+                            class="w-full py-3 rounded-xl bg-blush-100 hover:bg-blush-500 text-blush-600 hover:text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>اطلب فلتر الآن</span>
+                    </button>
+                </div>
+
+                <!-- الخدمة 2: فيديوهات دعوات زواج وبشارة مواليد -->
+                <div class="soft-card rounded-3xl p-7 text-center hover:-translate-y-1.5 transition-transform duration-300 border-blush-300 relative flex flex-col justify-between">
+                    <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full pink-gradient text-white text-[11px] font-bold shadow-sm">
+                        الأكثر طلباً 🌸
+                    </span>
+                    <div>
+                        <div class="w-16 h-16 mx-auto rounded-2xl pink-gradient text-white flex items-center justify-center text-2xl mb-5 shadow-md shadow-blush-300">
+                            <i class="fa-solid fa-film"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-plum-900 mb-2.5">فيديوهات دعوات زواج وبشارة مواليد</h3>
+                        <p class="text-sm text-plum-800/75 leading-relaxed mb-6">
+                            مقاطع فيديو دعوات إلكترونية متحركة بتأثيرات راقية وموسيقى أو شيلات حسب اختياركِ لإبهار ضيوفكِ.
+                        </p>
+                    </div>
+                    <button onclick="orderWhatsApp('مرحباً Meyoumadesighn، أرغب في طلب فيديو دعوة زواج / بشارة مولود 💌')" 
+                            class="w-full py-3 rounded-xl pink-gradient text-white font-bold text-sm shadow-md shadow-blush-300/50 hover:opacity-95 transition-opacity flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>اطلب فيديو دعوة</span>
+                    </button>
+                </div>
+
+                <!-- الخدمة 3: تصميم شعارات -->
+                <div class="soft-card rounded-3xl p-7 text-center hover:-translate-y-1.5 transition-transform duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-blush-100 text-blush-500 flex items-center justify-center text-2xl mb-5 shadow-inner">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-plum-900 mb-2.5">تصميم الشعارات (Logos)</h3>
+                        <p class="text-sm text-plum-800/75 leading-relaxed mb-6">
+                            شعارات أنيقة وعصرية لمشروعكِ التجاري أو متجركِ الإلكتروني تعكس هوية علامتكِ التجارية بوضوح وتميز.
+                        </p>
+                    </div>
+                    <button onclick="orderWhatsApp('مرحباً Meyoumadesighn، أرغب في طلب تصميم شعار (لوقو) 🎨')" 
+                            class="w-full py-3 rounded-xl bg-blush-100 hover:bg-blush-500 text-blush-600 hover:text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>اطلب شعارك الآن</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== معرض العينات وإضافة التصاميم (Portfolio) ==================== -->
+    <section id="portfolio" class="py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            
+            <!-- رأس المعرض + زر إضافة عينة -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-plum-900">عينات من تصاميمنا</h2>
+                    <p class="text-sm text-plum-800/70 mt-1">تصفحي أحدث الأعمال أو أضيفي عينات جديدة مباشرة إلى المعرض</p>
+                </div>
+                
+                <button onclick="openAddModal()" 
+                        class="self-start sm:self-auto px-5 py-3 rounded-2xl pink-gradient text-white font-bold text-sm shadow-md shadow-blush-300/50 hover:opacity-95 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-circle-plus text-base"></i>
+                    <span>إضافة عينة تصميم جديدة</span>
+                </button>
+            </div>
+
+            <!-- أزرار التصفية البسيطة -->
+            <div class="flex flex-wrap items-center gap-2 mb-8" id="filterButtons">
+                <button onclick="filterDesigns('all')" data-cat="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-blush-500 text-white shadow-sm transition-all">
+                    الكل
+                </button>
+                <button onclick="filterDesigns('filters')" data-cat="filters" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-plum-800 border border-blush-200 hover:bg-blush-100 transition-all">
+                    فلاتر مناسبات
+                </button>
+                <button onclick="filterDesigns('videos')" data-cat="videos" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-plum-800 border border-blush-200 hover:bg-blush-100 transition-all">
+                    دعوات وبشارة مواليد
+                </button>
+                <button onclick="filterDesigns('logos')" data-cat="logos" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-plum-800 border border-blush-200 hover:bg-blush-100 transition-all">
+                    شعارات
+                </button>
+            </div>
+
+            <!-- شبكة عرض العينات -->
+            <div id="designsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- يتم ملؤها تلقائياً عبر الجافاسكربت -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== التذييل (Footer) ==================== -->
+    <footer class="bg-white border-t border-blush-200 py-10 mt-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center space-y-4">
+            <div dir="ltr" class="inline-block">
+                <span class="font-brand text-3xl font-bold pink-text-gradient">
+                    Meyouma<span class="font-script text-4xl font-normal text-blush-500">desighn</span>
+                </span>
+            </div>
+            <p class="text-sm text-plum-800/70">تصميم فلاتر • فيديوهات دعوات زواج وبشارة مواليد • تصميم شعارات</p>
+            
+            <!-- عرض رقم الواتساب المباشر -->
+            <div class="pt-1">
+                <button onclick="orderWhatsApp('مرحباً Meyoumadesighn 🌸')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blush-100 hover:bg-blush-200 text-blush-700 font-bold text-sm transition-colors">
+                    <i class="fa-brands fa-whatsapp text-[#25D366] text-lg"></i>
+                    <span dir="ltr">+222 49 44 09 94</span>
+                </button>
+            </div>
+
+            <p class="text-xs text-plum-800/50 pt-4">جميع الحقوق محفوظة © Meyoumadesighn</p>
+        </div>
+    </footer>
+
+    <!-- ==================== زر واتساب عائم أسفل الشاشة ==================== -->
+    <button onclick="orderWhatsApp('مرحباً Meyoumadesighn، أود الاستفسار عن التصميم 💖')" 
+            aria-label="تواصل عبر واتساب"
+            class="fixed bottom-5 left-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-xl shadow-green-500/30 flex items-center justify-center text-3xl transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </button>
+
+    <!-- ==================== نافذة منبثقة: إضافة عينة تصميم جديدة ==================== -->
+    <div id="addDesignModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum-900/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-blush-200 relative">
+            <button onclick="closeAddModal()" class="absolute top-5 left-5 w-8 h-8 rounded-full bg-blush-100 hover:bg-blush-200 text-blush-600 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-2.5 mb-5">
+                <div class="w-10 h-10 rounded-xl pink-gradient text-white flex items-center justify-center">
+                    <i class="fa-solid fa-image"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-extrabold text-plum-900">إضافة عينة تصميم</h3>
+                    <p class="text-xs text-plum-800/60">أضيفي عملاً جديداً ليظهر في معرض الموقع</p>
+                </div>
+            </div>
+
+            <form onsubmit="handleAddDesign(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-plum-900 mb-1.5">عنوان التصميم</label>
+                    <input type="text" id="designTitle" required placeholder="مثال: دعوة زواج ملكية ناعمة" 
+                           class="w-full px-4 py-3 rounded-xl bg-blush-50 border border-blush-200 focus:border-blush-500 outline-none text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-plum-900 mb-1.5">نوع الخدمة</label>
+                    <select id="designCategory" class="w-full px-4 py-3 rounded-xl bg-blush-50 border border-blush-200 focus:border-blush-500 outline-none text-sm">
+                        <option value="filters">فلاتر مناسبات</option>
+                        <option value="videos">دعوات زواج وبشارة مواليد</option>
+                        <option value="logos">تصميم شعارات</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-plum-900 mb-1.5">صورة العينة (اختاري من جهازك أو ضعي رابطاً)</label>
+                    <input type="file" id="designFile" accept="image/*" 
+                           class="w-full text-xs text-plum-800 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blush-100 file:text-blush-600 hover:file:bg-blush-200 cursor-pointer mb-2">
+                    <input type="url" id="designUrl" dir="ltr" placeholder="أو رابط الصورة هنا (https://...)" 
+                           class="w-full px-4 py-2.5 rounded-xl bg-blush-50 border border-blush-200 focus:border-blush-500 outline-none text-xs text-left">
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl pink-gradient text-white font-bold text-sm shadow-md shadow-blush-300/50 hover:opacity-95 transition-opacity">
+                    حفظ ونشر العينة في المعرض ✨
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة منبثقة: معاينة التصميم بالحجم الكامل ==================== -->
+    <div id="previewModal" onclick="closePreviewModal(event)" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum-900/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-blush-200 relative" onclick="event.stopPropagation()">
+            <button onclick="closePreviewModal()" class="absolute top-3 left-3 z-10 w-9 h-9 rounded-full bg-white/90 text-plum-900 shadow-md flex items-center justify-center hover:bg-blush-100">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="previewImg" src="" alt="معاينة التصميم" class="w-full max-h-[60vh] object-cover bg-blush-50">
+            <div class="p-5 flex items-center justify-between gap-4">
+                <div>
+                    <span id="previewCat" class="text-[11px] font-bold text-blush-500 bg-blush-100 px-2.5 py-0.5 rounded-full"></span>
+                    <h4 id="previewTitle" class="text-lg font-extrabold text-plum-900 mt-1"></h4>
+                </div>
+                <button id="previewOrderBtn" class="px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs sm:text-sm shadow-md flex items-center gap-2 shrink-0">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>اطلب مثله</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق لطيف (Toast) -->
+    <div id="toast" class="fixed bottom-24 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-2xl bg-plum-900 text-white text-xs sm:text-sm font-bold shadow-xl">
+        <i class="fa-solid fa-heart text-blush-400"></i>
+        <span id="toastMsg">تمت العملية بنجاح</span>
+    </div>
+
+    <script>
+        // رقم الواتساب الخاص بالموقع (موريتانيا 222 + 49440994)
+        const WHATSAPP_NUMBER = "22249440994";
+        const STORAGE_KEY = "meyoumadesighn_pink_samples_v1";
+
+        // أسماء التصنيفات بالعربية
+        const categoryNames = {
+            filters: "فلاتر مناسبات",
+            videos: "دعوات وبشارة مواليد",
+            logos: "تصميم شعارات"
+        };
+
+        // عينات افتراضية جميلة للعرض الأولي
+        const defaultSamples = [
+            {
+                id: 1,
+                title: "فلتر زفاف وردي ناعم مع إطار ذهبي",
+                category: "filters",
+                image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+                isVideo: false
+            },
+            {
+                id: 2,
+                title: "فيديو دعوة زواج إلكترونية بتصميم ملكي",
+                category: "videos",
+                image: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+                isVideo: true
+            },
+            {
+                id: 3,
+                title: "فيديو بشارة مولودة جديدة بلمسة زهرية",
+                category: "videos",
+                image: "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=80",
+                isVideo: true
+            },
+            {
+                id: 4,
+                title: "شعار عصري لمتجر عطور ومستحضرات تجميل",
+                category: "logos",
+                image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80",
+                isVideo: false
+            },
+            {
+                id: 5,
+                title: "فلتر استقبال مولود بتفاصيل رقيقة",
+                category: "filters",
+                image: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80",
+                isVideo: false
+            },
+            {
+                id: 6,
+                title: "تصميم شعار وهوية بصرية لمشروع حلويات",
+                category: "logos",
+                image: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=800&q=80",
+                isVideo: false
+            }
+        ];
+
+        // تحميل العينات من المتصفح أو استخدام الافتراضية
+        let samples = [];
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            samples = saved ? JSON.parse(saved) : [...defaultSamples];
+        } catch (e) {
+            samples = [...defaultSamples];
+        }
+
+        let currentFilter = "all";
+
+        // دالة عرض العينات في المعرض
+        function renderDesigns() {
+            const grid = document.getElementById("designsGrid");
+            const filtered = currentFilter === "all" 
+                ? samples 
+                : samples.filter(item => item.category === currentFilter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-blush-200">
+                        <p class="text-plum-800/70 font-bold">لا توجد عينات في هذا القسم حالياً، يمكنك إضافة عينة جديدة!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="soft-card rounded-3xl overflow-hidden group flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:shadow-blush-300/25">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-blush-100 cursor-pointer" onclick="openPreviewModal(${item.id})">
+                        <img src="${item.image}" alt="${item.title}" 
+                             onerror="this.src='https://placehold.co/600x450/FFE0EB/DF3B75?text=Meyoumadesighn'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        
+                        <!-- شارة التصنيف -->
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-blush-600 text-[11px] font-bold shadow-sm">
+                            ${categoryNames[item.category] || "تصميم"}
+                        </span>
+
+                        <!-- أيقونة تشغيل إذا كان فيديو دعوة -->
+                        ${item.isVideo ? `
+                            <div class="absolute inset-0 flex items-center justify-center bg-plum-900/15 group-hover:bg-plum-900/25 transition-colors">
+                                <div class="w-12 h-12 rounded-full bg-white/95 text-blush-500 flex items-center justify-center shadow-lg">
+                                    <i class="fa-solid fa-play text-base ml-0.5"></i>
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <!-- زر حذف العينة -->
+                        <button onclick="deleteDesign(event, ${item.id})" title="حذف العينة"
+                                class="absolute top-3 left-3 w-8 h-8 rounded-full bg-white/90 hover:bg-red-500 text-plum-800 hover:text-white flex items-center justify-center text-xs shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-5 flex flex-col gap-3">
+                        <h3 class="font-extrabold text-plum-900 text-base line-clamp-1">${item.title}</h3>
+                        <button onclick="orderWhatsApp('مرحباً Meyoumadesighn، أعجبني نموذج: (${item.title}) وأرغب في طلب تصميم مشابه 🌸')" 
+                                class="w-full py-2.5 rounded-xl bg-blush-100 hover:bg-[#25D366] text-blush-700 hover:text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>اطلب تصميم مشابه</span>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // تصفية العينات حسب القسم
+        function filterDesigns(category) {
+            currentFilter = category;
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = "filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-blush-500 text-white shadow-sm transition-all";
+                } else {
+                    btn.className = "filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-plum-800 border border-blush-200 hover:bg-blush-100 transition-all";
+                }
+            });
+            renderDesigns();
+        }
+
+        // فتح وإغلاق نافذة إضافة عينة
+        function openAddModal() {
+            const modal = document.getElementById("addDesignModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeAddModal() {
+            const modal = document.getElementById("addDesignModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // معالجة إضافة عينة جديدة
+        function handleAddDesign(event) {
+            event.preventDefault();
+            const title = document.getElementById("designTitle").value.trim();
+            const category = document.getElementById("designCategory").value;
+            const fileInput = document.getElementById("designFile");
+            const urlInput = document.getElementById("designUrl").value.trim();
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    saveNewSample(title, category, e.target.result);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else if (urlInput) {
+                saveNewSample(title, category, urlInput);
+            } else {
+                // صورة افتراضية وردية في حال لم يتم اختيار صورة
+                saveNewSample(title, category, "https://placehold.co/600x450/FFE0EB/DF3B75?text=Meyoumadesighn");
+            }
+        }
+
+        function saveNewSample(title, category, imageSrc) {
+            const newSample = {
+                id: Date.now(),
+                title: title,
+                category: category,
+                image: imageSrc,
+                isVideo: category === "videos"
+            };
+            samples.unshift(newSample);
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(samples));
+            } catch (e) {
+                console.warn("Storage limit reached");
+            }
+            
+            document.getElementById("designTitle").value = "";
+            document.getElementById("designFile").value = "";
+            document.getElementById("designUrl").value = "";
+            
+            closeAddModal();
+            filterDesigns("all");
+            showToast("تمت إضافة العينة إلى المعرض بنجاح!");
+        }
+
+        // حذف عينة من المعرض
+        function deleteDesign(event, id) {
+            event.stopPropagation();
+            samples = samples.filter(item => item.id !== id);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(samples));
+            renderDesigns();
+            showToast("تم حذف العينة من المعرض");
+        }
+
+        // معاينة التصميم بالحجم الكبير
+        function openPreviewModal(id) {
+            const item = samples.find(s => s.id === id);
+            if (!item) return;
+
+            document.getElementById("previewImg").src = item.image;
+            document.getElementById("previewCat").textContent = categoryNames[item.category] || "تصميم";
+            document.getElementById("previewTitle").textContent = item.title;
+            document.getElementById("previewOrderBtn").onclick = () => {
+                orderWhatsApp(`مرحباً Meyoumadesighn، أرغب في طلب تصميم مشابه لـ: (${item.title}) 💖`);
+            };
+
+            const modal = document.getElementById("previewModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closePreviewModal() {
+            const modal = document.getElementById("previewModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // فتح واتساب مباشرة برقم 49440994
+        function orderWhatsApp(message) {
+            const encoded = encodeURIComponent(message);
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        // إشعار لطيف
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMsg").textContent = msg;
+            toast.classList.remove("hidden");
+            toast.classList.add("flex");
+            setTimeout(() => {
+                toast.classList.add("hidden");
+                toast.classList.remove("flex");
+            }, 3000);
+        }
+
+        // تشغيل العرض عند تحميل الصفحة
+        window.addEventListener("DOMContentLoaded", renderDesigns);
+    </script>
+</body>
+</html>
